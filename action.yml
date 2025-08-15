@@ -1,21 +1,18 @@
-name: action-mjml-templates
-description: You can notify slack of GitHub Actions.
-author: NGTI
+name: "MJML GitHub Action"
+description: "A GitHub Action to compile MJML files to HTML."
+author: "NGTI"
 branding:
-  icon: mail
-  color: orange
+  icon: "mail"
+  color: "orange"
 inputs:
   input_dir:
-    description: |
-      The directory inside the github repo from where the mjml template will be imported from
-    default: ""
+    description: "The directory from where the mjml templates will be imported from."
+    default: "input"
     required: false
   output_dir:
-    description: |
-      The directory inside the github repo where the html template will export to
-    default: ""
+    description: "The directory where the html files will be exported to."
+    default: "output"
     required: false
-
 runs:
-  using: 'docker'
-  image: 'docker://wolfwood/mjml-github-action:latest'
+  using: "docker"
+  image: "Dockerfile"

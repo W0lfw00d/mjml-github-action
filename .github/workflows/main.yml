@@ -1,17 +1,25 @@
+name: "Test Action"
+
 on: [push]
 
 jobs:
-  mjml_job:
+  test:
     runs-on: ubuntu-latest
-    name: Compile mjml templates to html
+    name: "Test MJML to HTML compilation"
     steps:
-      # To use this repository's private action,
-      # you must check out the repository
-      - name: Checkout
-        uses: actions/checkout@v2
-      - name: Compile
+      - name: "Checkout"
+        uses: actions/checkout@v3
+
+      - name: "Compile MJML to HTML"
         uses: ./
-        id: templates
         with:
-          input_dir: 'templates'
-          output_dir: 'html-dir'
+          input_dir: "templates"
+          output_dir: "dist"
+
+      - name: "Verify output"
+        run: |
+          if [ ! -f "dist/hello-world.html" ]; then
+            echo "dist/hello-world.html was not created."
+            exit 1
+          fi
+          echo "dist/hello-world.html was created successfully."

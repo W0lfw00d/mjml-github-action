@@ -13,7 +13,7 @@ list_files() {
       OUTPUT_DIR="${OUTPUT_BASE_DIR}${SUB_DIR}/"
       mkdir -p "$OUTPUT_DIR"
       fileext=${file##*.}
-      if [[ "$fileext" == "mjml" ]]; then
+      if [ "$fileext" = "mjml" ]; then
         echo "Compile ${file}"
         mjml -r "${file}" -o "${OUTPUT_DIR}"
       else
